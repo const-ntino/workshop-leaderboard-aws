@@ -1,7 +1,7 @@
 # Passo a passo
 
-Do zero ao placar funcionando. Cada passo tem um teste no fim: se o
-teste passar, segue. Se não passar, abre o `SOCORRO.md`.
+Cada passo tem um teste no fim: se o
+teste passar, segue. Se não passar, abre o `FAQ.md`.
 
 Tudo aqui usa só ferramenta gratuita e de código aberto.
 
@@ -10,8 +10,8 @@ Tudo aqui usa só ferramenta gratuita e de código aberto.
 ## Checkpoint 0 — Antes de tudo
 
 ```bash
-git clone https://github.com/SEU-USUARIO/placar-global.git
-cd placar-global
+git clone https://github.com/const-ntino/workshop-leaderboard-aws.git
+cd workshop-leaderboard-aws
 ```
 
 ### Teste sem conta AWS (funciona em qualquer máquina)
