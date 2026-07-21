@@ -11,11 +11,10 @@ Tudo aqui usa ferramenta gratuita e de código aberto.
 ## Comece por aqui
 
 1. **[PRE-REQUISITOS.md](PRE-REQUISITOS.md)** — o que instalar antes
-   (faça de casa)
 2. **[docs/PASSO-A-PASSO.md](docs/PASSO-A-PASSO.md)** — o guia do
    workshop, do zero ao placar no ar
 3. **[docs/CONCEITOS.md](docs/CONCEITOS.md)** — o porquê de cada peça
-4. **[docs/SOCORRO.md](docs/SOCORRO.md)** — quando der erro
+4. **[docs/FAQ.md](docs/FAQ.md)** — quando der erro
 
 ---
 
