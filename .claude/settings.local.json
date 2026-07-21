@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(aws sts *)",
+      "Bash(sam --version)",
+      "Bash(aws cloudformation describe-stacks *)",
+      "Bash(sam build *)",
+      "Bash(curl -sS -X DELETE https://8p2f1vnozj.execute-api.sa-east-1.amazonaws.com/scores -H 'X-Team-Token: __CMDSUB_OUTPUT__' -w '\\\\nHTTP_STATUS:%{http_code}\\\\n')",
+      "Bash(aws cloudformation *)",
+      "Bash(echo \"wait finished, exit code: $?\")",
+      "Bash(sam deploy *)",
+      "Bash(curl *)",
+      "Bash(mv CONCEITOS.md docs/CONCEITOS.md)",
+      "Bash(mv PASSO-A-PASSO.md docs/PASSO-A-PASSO.md)",
+      "Bash(mv FAQ.md docs/FAQ.md)",
+      "Bash(rm docs/RUNBOOK.md)",
+      "Bash(rm MONTAR-O-REPOSITORIO.md)"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Placar Global - leaderboard serverless para jogos de jam.
+  Deploy: sam build && sam deploy --guided
+
+Parameters:
+  TeamToken:
+    Type: String
+    NoEcho: true
+    Description: Token secreto do time (vai no header X-Team-Token das escritas)
+  MaxScore:
+    Type: Number
+    Default: 1000000
+    Description: Maior score aceito pelo servidor (anti-cheat basico)
+
+Globals:
+  Function:
+    Timeout: 5
+    MemorySize: 128
+    Runtime: python3.12
+
+Resources:
+  PlacarTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+
+  PlacarApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      # Throttle da API inteira: segura loop acidental e curl malicioso.
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
+
+  PlacarFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.handler
+      CodeUri: src/
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref PlacarTable
+          TEAM_TOKEN: !Ref TeamToken
+          MAX_SCORE: !Ref MaxScore
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PlacarTable
+      Events:
+        PostScore:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PlacarApi
+            Path: /scores
+            Method: POST
+        GetScores:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PlacarApi
+            Path: /scores
+            Method: GET
+        DeleteScores:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PlacarApi
+            Path: /scores
+            Method: DELETE
+
+        PostSession:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PlacarApi
+            Path: /sessions
+            Method: POST
+        GetStats:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PlacarApi
+            Path: /stats
+            Method: GET
+        Options:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PlacarApi
+            Path: /{proxy+}
+            Method: OPTIONS
+
+Outputs:
+  ApiUrl:
+    Description: URL base do placar (cole no seu jogo)
+    Value: !Sub "https://${PlacarApi}.execute-api.${AWS::Region}.amazonaws.com"
