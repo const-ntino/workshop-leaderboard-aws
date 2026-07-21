@@ -1,10 +1,7 @@
 # Antes do workshop
 
-Faça isso **de casa**, com sua internet. A rede do local pode bloquear
-downloads e até o console da AWS, e você não quer descobrir isso na
-hora.
-
-Leva uns 20 minutos. Tudo aqui é gratuito.
+Faça isso antes de iniciar o workshop. 
+Leva uns 20 minutos. Tudo que será usado é gratuito.
 
 ---
 
