@@ -13,10 +13,9 @@ Leva uns 20 minutos. Tudo aqui é gratuito.
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/SEU-USUARIO/placar-global.git
+git clone https://github.com/const-ntino/workshop-leaderboard-aws.git
 ```
 
-Se não tem git: `git-scm.com`
 
 ### 2. Python 3
 
@@ -113,7 +112,7 @@ sam --version
 
 ---
 
-## Não vou ter conta AWS, ainda vale a pena ir?
+## Não vou criar conta AWS, ainda vale a pena acompanhar?
 
 Vale. Você vai:
 - entender a arquitetura inteira e sair sabendo montar depois
